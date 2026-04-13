@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>For My MAMA ❤️ | I'm Sorry</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Initial Landing Page */
+        .landing-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .landing-page.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .landing-content {
+            text-align: center;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .landing-content h1 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 30px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .open-btn {
+            background: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #ff6b8b;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .open-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Main Content (hidden initially) */
+        .main-content {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            padding: 20px;
+            padding-bottom: 80px;
+        }
+
+        .main-content.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .love-card {
+            max-width: 600px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 50px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-header {
+            font-size: 60px;
+            text-align: center;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #c2185b;
+            margin: 10px 0;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ff9a9e, #fecfef);
+            padding: 5px 15px;
+            border-radius: 40px;
+            display: inline-block;
+            color: #c2185b;
+            font-weight: bold;
+        }
+
+        .apology-box {
+            background: #fff0f3;
+            border-radius: 35px;
+            padding: 25px;
+            margin: 20px 0;
+            border-left: 6px solid #ff6b8b;
+        }
+
+        .sorry-big {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d43f6b;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .apology-text {
+            line-height: 1.7;
+            color: #4a2c38;
+        }
+
+        .reasons {
+            background: #fffaec;
+            border-radius: 35px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .reasons h3 {
+            color: #aa2e5a;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .reasons ul {
+            list-style: none;
+        }
+
+        .reasons li {
+            padding: 10px 0 10px 35px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6b8b" width="20px" height="20px"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') left center no-repeat;
+            background-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .promise {
+            background: #e9f2ea;
+            border-radius: 30px;
+            padding: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Apology Form */
+        .apology-form {
+            background: #f0e6ff;
+            border-radius: 35px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .apology-form h3 {
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a2c38;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb7c5;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #ff6b8b;
+        }
+
+        .submit-form-btn {
+            background: linear-gradient(135deg, #ff6b8b, #ff3366);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .response-message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #c2185b;
+        }
+
+        .signature {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #ba2d5c;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 20px;
+            opacity: 0.7;
+        }
+
+        /* Party Popper Canvas */
+        #partyCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 480px) {
+            .love-card {
+                padding: 20px 15px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .sorry-big {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Party Popper Canvas -->
+    <canvas id="partyCanvas"></canvas>
+
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="landing-content">
+            <h1>💝 A Little Surprise For You 💝</h1>
+            <button class="open-btn" id="openBtn">👉 Click Me! 👈</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <div class="love-card">
+            <div class="heart-header">💖 💕 💗</div>
+            
+            <h1>
+                For My <span class="highlight">MAMA</span> 💕
+            </h1>
+            
+            <!-- Apology Message -->
+            <div class="apology-box">
+                <div class="sorry-big">I'm So Sorry... 🌧️</div>
+                <div class="apology-text">
+                    Dear <strong>MAMA</strong>,<br><br>
+                    I've been thinking a lot about my behavior lately, and I realize I messed up. 
+                    You didn't deserve any of the hurt I caused. You are the most precious person in my life,
+                    and the last thing I ever want is to make you feel sad or upset.<br><br>
+                    My actions were wrong, and I take full responsibility. I promise to be better for you,
+                    because you deserve nothing but the best.<br><br>
+                    Please forgive me, my love. 💕
+                </div>
+            </div>
+            
+            <!-- Reasons Why She's Amazing -->
+            <div class="reasons">
+                <h3>✨ Why <strong>MAMA</strong> is My Everything ✨</h3>
+                <ul>
+                    <li>Your smile lights up my darkest days</li>
+                    <li>You have the kindest heart I've ever known</li>
+                    <li>You always support me even when I'm difficult</li>
+                    <li>Your laugh is my favorite sound in the world</li>
+                    <li>You make me want to become a better man</li>
+                    <li>Every moment with you feels like magic</li>
+                </ul>
+            </div>
+            
+            <!-- Promise -->
+            <div class="promise">
+                🌟 <strong>I PROMISE YOU, MAMA</strong> 🌟<br>
+                To listen more, to be patient, to appreciate you every single day,<br>
+                and to never take your love for granted. I will work on myself — for you, for us.
+            </div>
+            
+            <!-- Apology Form -->
+            <div class="apology-form">
+                <h3>💌 Will You Forgive Me, MAMA? 💌</h3>
+                <form id="forgiveForm">
+                    <div class="form-group">
+                        <label>Your Response:</label>
+                        <select id="forgiveResponse" required>
+                            <option value="">Choose an option...</option>
+                            <option value="yes">Yes, I forgive you LB 💕</option>
+                            <option value="maybe">I need some time, but I love you 💭</option>
+                            <option value="no">Not yet, but I appreciate your effort 💔</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Leave a message for <strong>LB</strong> (optional):</label>
+                        <input type="text" id="userMessage" placeholder="Write something...">
+                    </div>
+                    <button type="submit" class="submit-form-btn">💝 Send My Response 💝</button>
+                </form>
+                <div id="formResponse" class="response-message"></div>
+            </div>
+            
+            <div class="signature">
+                💌 Yours forever, <strong>LB</strong>
+            </div>
+            <footer>made with love & tears • for my MAMA</footer>
+        </div>
+    </div>
+
+    <script>
+        // ===== PARTY POPPER ANIMATION =====
+        const canvas = document.getElementById('partyCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        
+        class Particle {
+            constructor(x, y, vx, vy, color, size) {
+                this.x = x;
+                this.y = y;
+                this.vx = vx;
+                this.vy = vy;
+                this.color = color;
+                this.size = size;
+                this.gravity = 0.2;
+                this.decay = 0.98;
+                this.alpha = 1;
+            }
+            
+            update() {
+                this.vx *= this.decay;
+                this.vy *= this.decay;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha *= 0.98;
+                return this.alpha > 0.01 && this.y < canvas.height + 100;
+            }
+            
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(this.x, this.y, this.size, this.size);
+                ctx.restore();
+            }
+        }
+        
+        let particles = [];
+        
+        function createPartyPopper(x, y) {
+            const colors = ['#ff3366', '#ff6b8b', '#ffb7c5', '#ffd700', '#ff9a9e', '#764ba2', '#667eea', '#ff8c00'];
+            const particleCount = 80;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 3;
+                const vx = Math.cos(angle) * speed * (Math.random() - 0.5) * 2;
+                const vy = Math.sin(angle) * speed * (Math.random() - 0.5) * 2 - 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const size = Math.random() * 6 + 3;
+                particles.push(new Particle(x, y, vx, vy, color, size));
+            }
+            
+            // Add some heart particles
+            for (let i = 0; i < 30; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 6 + 2;
+                const vx = Math.cos(angle) * speed * (Math.random() - 0.5) * 2;
+                const vy = Math.sin(angle) * speed * (Math.random() - 0.5) * 2 - 4;
+                particles.push(new Particle(x, y, vx, vy, '#ff3366', Math.random() * 8 + 4));
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles = particles.filter(p => p.update());
+            particles.forEach(p => p.draw());
+            if (particles.length > 0) {
+                requestAnimationFrame(animateParticles);
+            }
+        }
+        
+        // ===== LANDING PAGE LOGIC =====
+        const landingPage = document.getElementById('landingPage');
+        const mainContent = document.getElementById('mainContent');
+        const openBtn = document.getElementById('openBtn');
+        
+        openBtn.addEventListener('click', () => {
+            // Hide landing page
+            landingPage.classList.add('hide');
+            
+            // Show main content
+            mainContent.classList.add('show');
+            
+            // Trigger party popper from center of screen
+            createPartyPopper(window.innerWidth / 2, window.innerHeight / 2);
+            animateParticles();
+            
+            // Create multiple poppers for more effect
+            setTimeout(() => {
+                createPartyPopper(window.innerWidth / 3, window.innerHeight / 2);
+                animateParticles();
+            }, 100);
+            
+            setTimeout(() => {
+                createPartyPopper(window.innerWidth * 2 / 3, window.innerHeight / 2);
+                animateParticles();
+            }, 200);
+            
+            // Also create floating hearts
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => createFloatingHeart(), i * 100);
+            }
+        });
+        
+        // Floating hearts effect
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '💕', '💗', '💓'][Math.floor(Math.random() * 5)];
+            heart.style.position = 'fixed';
+            heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.bottom = '-50px';
+            heart.style.pointerEvents = 'none';
+            heart.style.zIndex = '1000';
+            heart.style.animation = `floatUp ${Math.random() * 3 + 3}s ease-out forwards`;
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 4000);
+        }
+        
+        // Add CSS animation for floating hearts
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // ===== APOLOGY FORM LOGIC =====
+        const forgiveForm = document.getElementById('forgiveForm');
+        const formResponse = document.getElementById('formResponse');
+        
+        forgiveForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const response = document.getElementById('forgiveResponse').value;
+            const userMessage = document.getElementById('userMessage').value;
+            
+            let replyMessage = '';
+            
+            if (response === 'yes') {
+                replyMessage = '💖 Thank you MAMA! I promise I will never disappoint you again. I love you more than words can say! 💖';
+                // Extra celebration
+                createPartyPopper(window.innerWidth / 2, window.innerHeight / 2);
+                animateParticles();
+                for(let i = 0; i < 30; i++) {
+                    setTimeout(() => createFloatingHeart(), i * 80);
+                }
+            } else if (response === 'maybe') {
+                replyMessage = '💭 I understand, MAMA. Take all the time you need. I will wait for you and prove my love every single day. 💭';
+            } else if (response === 'no') {
+                replyMessage = '💔 I hear you, MAMA. I will work harder to earn your trust back. Thank you for being honest with me. I love you. 💔';
+            } else {
+                replyMessage = '💝 Please choose a response, MAMA. I\'m waiting to hear from you. 💝';
+            }
+            
+            if (userMessage) {
+                replyMessage += `<br><br>📝 Your message: "${userMessage}"<br>💌 - Love, LB`;
+            }
+            
+            formResponse.innerHTML = replyMessage;
+            
+            // Save to localStorage
+            const responseData = {
+                response: response,
+                message: userMessage,
+                date: new Date().toLocaleString()
+            };
+            localStorage.setItem('mamaResponse', JSON.stringify(responseData));
+            
+            // Clear form
+            document.getElementById('forgiveResponse').value = '';
+            document.getElementById('userMessage').value = '';
+        });
+        
+        // Load saved response if exists
+        const savedResponse = localStorage.getItem('mamaResponse');
+        if (savedResponse) {
+            const data = JSON.parse(savedResponse);
+            formResponse.innerHTML = `💾 Previously you said: ${data.response}<br>Message: "${data.message || 'No message'}"<br>on ${data.date}<br><br>You can send another response above 💕`;
+        }
+    </script>
+</body>
+</html>
